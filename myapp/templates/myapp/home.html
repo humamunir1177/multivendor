@@ -1,0 +1,19 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Welcome to Multi Vendor Marketplace</h2>
+
+<div id="products">
+    {% for product in products %}
+        <div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <p>Price: {{ product.price }}</p>
+        </div>
+    {% empty %}
+        <p>No products available</p>
+    {% endfor %}
+</div>
+{% endblock %}

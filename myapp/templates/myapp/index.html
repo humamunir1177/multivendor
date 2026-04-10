@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi Vendor Store</title>
+</head>
+<body>
+
+<h1>Welcome to Store</h1>
+
+<button onclick="loadProducts()">Load Products</button>
+
+<div id="products"></div>
+
+<script>
+function loadProducts() {
+    fetch("http://127.0.0.1:8000/products/")
+    .then(response => response.json())
+    .then(data => {
+        let output = "";
+        data.forEach(product => {
+            output += `<p>${product.name} - ${product.price}</p>`;
+        });
+        document.getElementById("products").innerHTML = output;
+    });
+}
+</script>
+
+</body>
+</html>
